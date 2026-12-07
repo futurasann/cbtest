@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBTSMEPRI</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Source Sans Pro","Segoe UI",Roboto,Arial,sans-serif;background:#ecf0f5;color:#333;font-size:15px}
+button{font:inherit;cursor:pointer}
+.noselect,.noselect *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* layout */
+.wrap{min-height:100%}
+header.top{position:fixed;top:0;left:0;right:0;height:50px;background:#3c8dbc;color:#fff;display:flex;z-index:20}
+.logo{width:230px;background:#367fa9;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:300;letter-spacing:.5px}
+.logo b{font-weight:700}
+.tn{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 15px}
+.tn .tg{background:none;border:0;color:#fff;font-size:22px}
+.tn .usr{display:flex;align-items:center;gap:8px;font-size:15px}
+aside{position:fixed;top:50px;bottom:0;left:0;width:230px;background:#222d32;color:#b8c7ce;overflow:auto;z-index:15;transition:transform .2s}
+.prof{display:flex;gap:10px;align-items:center;padding:12px;color:#fff}
+.prof .nm{font-weight:600}
+.prof small{color:#b8c7ce}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#00a65a;margin-right:5px}
+.mh2{background:#1a2226;padding:10px 12px;font-size:12px;color:#4b646f;text-transform:uppercase}
+aside a{display:flex;gap:10px;padding:14px 15px;color:#b8c7ce;text-decoration:none;border-left:3px solid transparent;cursor:pointer}
+aside a:hover{color:#fff}
+aside a.act{background:#1e282c;color:#fff;border-left-color:#3c8dbc}
+main{margin-left:230px;padding:60px 15px 20px}
+body.collapsed aside{transform:translateX(-230px)}
+body.collapsed main{margin-left:0}
+@media(max-width:800px){aside{transform:translateX(-230px)}main{margin-left:0}body.opensd aside{transform:none}.logo{width:150px;font-size:18px}}
+h1.pt{font-weight:400;font-size:26px;margin:10px 0 10px}
+.crumb{background:#d2d6de;border-radius:3px;padding:8px 14px;margin-bottom:15px;font-size:14px}
+.crumb span{color:#777}
+.box{background:#fff;border-radius:3px;border-top:3px solid #3c8dbc;box-shadow:0 1px 1px rgba(0,0,0,.1);margin-bottom:15px}
+.box .bh{padding:12px 14px;border-bottom:1px solid #f4f4f4;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.box .bb{padding:14px;overflow-x:auto}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:15px}
+.sb{color:#fff;border-radius:3px;padding:14px 16px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.sb h2{margin:0;font-size:34px}.sb p{margin:2px 0 0}
+.c1{background:#00c0ef}.c2{background:#00a65a}.c3{background:#f39c12}.c4{background:#dd4b39}
+/* buttons / forms */
+.btn{border:1px solid transparent;border-radius:3px;padding:7px 13px;color:#fff;background:#3c8dbc}
+.btn.g{background:#00a65a}.btn.r{background:#dd4b39}.btn.o{background:#f39c12}.btn.w{background:#fff;color:#444;border-color:#ccc}.btn.s{padding:3px 8px;font-size:13px}
+.btn:disabled{opacity:.5}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d2d6de;border-radius:3px;font:inherit;background:#fff}
+label.f{display:block;margin:10px 0 4px;font-weight:600}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-top:1px solid #f0f0f0;text-align:left;vertical-align:top;font-size:14px}
+th{border-top:0;border-bottom:2px solid #e5e5e5}
+.bd{display:inline-block;padding:2px 8px;border-radius:10px;color:#fff;font-size:12px}
+.bd.g{background:#00a65a}.bd.o{background:#f39c12}.bd.r{background:#dd4b39}.bd.x{background:#999}
+/* login */
+.lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:15px;background:#d2d6de}
+.lgb{width:360px;max-width:100%}
+.lgb .lt{text-align:center;font-size:36px;font-weight:300;margin-bottom:15px}.lgb .lt b{font-weight:700}
+.lgb .bx{background:#fff;padding:20px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tabs{display:flex;margin-bottom:10px}.tabs button{flex:1;padding:8px;border:1px solid #d2d6de;background:#f4f4f4}.tabs button.on{background:#3c8dbc;color:#fff;border-color:#3c8dbc}
+.hint{font-size:12px;color:#777;margin-top:10px}
+/* selesai */
+.done{text-align:center;padding:25px 10px;color:#777;font-size:21px;line-height:1.5}
+/* exam */
+.exam{min-height:100vh;background:#ecf0f5}
+.exh{position:sticky;top:0;background:#3c8dbc;color:#fff;padding:10px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;z-index:5}
+.exr{display:flex;gap:14px;align-items:center}
+.timer{background:#222d32;padding:5px 12px;border-radius:3px;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.exb{display:grid;grid-template-columns:1fr 280px;gap:15px;padding:15px;max-width:1100px;margin:0 auto}
+@media(max-width:800px){.exb{grid-template-columns:1fr}}
+.qno{color:#777;margin-bottom:8px}.qtext{font-size:19px;line-height:1.5;margin-bottom:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid #d2d6de;border-radius:4px;margin-bottom:9px;cursor:pointer;background:#fff}
+.opt .lt{min-width:28px;height:28px;border-radius:50%;background:#e5e5e5;display:flex;align-items:center;justify-content:center;font-weight:700}
+.opt.sel{border-color:#3c8dbc;background:#e8f3fa}.opt.sel .lt{background:#3c8dbc;color:#fff}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
+.qg{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.qg button{padding:9px 0;border:1px solid #ccc;background:#fff;border-radius:3px;font-weight:600}
+.qg .a{background:#00a65a;color:#fff;border-color:#00a65a}.qg .fl{background:#f39c12;color:#fff;border-color:#f39c12}.qg .cu{outline:3px solid #3c8dbc}
+.lgd{font-size:12px;color:#666;margin-top:10px;line-height:1.8}
+.wm{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3;opacity:.07;display:flex;flex-wrap:wrap;gap:50px 40px;transform:rotate(-20deg) scale(1.5);font-weight:700;font-size:16px}
+#lock{position:fixed;inset:0;background:rgba(20,28,32,.97);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;color:#fff;text-align:center}
+#lock .lb{max-width:460px}#lock h2{color:#ff7b6b;margin:0 0 10px}
+/* modal / toast */
+.mdl{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto}
+.md{background:#fff;border-radius:4px;width:560px;max-width:100%}
+.mh,.mf{padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:8px}.mh{border-bottom:1px solid #eee;font-size:17px}.mf{border-top:1px solid #eee;justify-content:flex-end}.mb{padding:5px 15px 12px}
+.mh .x{background:none;border:0;font-size:24px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222d32;color:#fff;padding:10px 18px;border-radius:4px;z-index:1000;display:none}
+@media print{body{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+/* ================= DATA ================= */
+const KEY='cbtsmepri_db_v1', SES='cbtsmepri_session';
+const DEMO=true; // ubah ke false untuk menyembunyikan hint login demo
+const uid=()=>Math.random().toString(36).slice(2,9);
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function seed(){
+  return {
+    admin:{user:'admin',pass:'admin123'},
+    settings:{school:'SMK PGRI 2 Cianjur',exam:'X B.Indonesia',duration:15,maxViol:3,shuffle:true,token:'CBT123',active:true},
+    questions:[
+      {id:'q1',text:'Teks yang bertujuan menceritakan rangkaian peristiwa secara berurutan disebut teks ...',opts:['Deskripsi','Narasi','Eksposisi','Persuasi'],ans:1},
+      {id:'q2',text:'Kalimat yang berisi pendapat atau penilaian penulis terhadap suatu hal disebut ...',opts:['Fakta','Opini','Data','Definisi'],ans:1},
+      {id:'q3',text:'Struktur teks prosedur yang benar adalah ...',opts:['Orientasi, komplikasi, resolusi','Tujuan, alat dan bahan, langkah-langkah','Tesis, argumentasi, penegasan','Identifikasi, deskripsi bagian, simpulan'],ans:1},
+      {id:'q4',text:'Gagasan pokok sebuah paragraf biasanya terdapat pada ...',opts:['Kalimat utama','Kalimat penjelas','Judul teks','Kata penghubung'],ans:0},
+      {id:'q5',text:'Penulisan kata baku yang benar adalah ...',opts:['Apotik','Apotek','Apotick','Apotex'],ans:1}
+    ],
+    students:[
+      {id:'s1',nis:'12345',name:'TEDY SANJAYA',kelas:'X TKJ 1',pass:'12345'},
+      {id:'s2',nis:'12346',name:'SITI NURHALIZA',kelas:'X TKJ 1',pass:'12346'},
+      {id:'s3',nis:'12347',name:'AHMAD FAUZI',kelas:'X TKJ 2',pass:'12347'}
+    ],
+    attempts:[]
+  };
+}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.settings)return d}catch(e){}const d=seed();localStorage.setItem(KEY,JSON.stringify(d));return d}
+let db=load();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+let me=JSON.parse(sessionStorage.getItem(SES)||'null');
+let route='dashboard', ei=0, tick=null;
+const getAtt=sid=>db.attempts.find(a=>a.sid===sid);
+const curAtt=()=>me&&me.role==='student'?getAtt(me.id):null;
+const stu=id=>db.students.find(s=>s.id===id);
+
+/* ================= UTIL ================= */
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2500)}
+function modal(title,body,foot){const m=document.createElement('div');m.className='mdl';m.innerHTML=`<div class="md"><div class="mh"><b>${title}</b><button class="x">×</button></div><div class="mb">${body}</div><div class="mf">${foot||''}</div></div>`;document.body.appendChild(m);m.querySelector('.x').onclick=()=>m.remove();return m}
+function ask(msg,yes,label){const m=modal('Konfirmasi',`<p>${msg}</p>`,`<button class="btn w">Batal</button><button class="btn r">${label||'Ya'}</button>`);const b=m.querySelectorAll('.mf button');b[0].onclick=()=>m.remove();b[1].onclick=()=>{m.remove();yes()}}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,r){for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+const fmtT=t=>t?new Date(t).toLocaleString('id-ID',{dateStyle:'short',timeStyle:'medium'}):'-';
+const ICON='<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#2b3a8c" stroke="#e8c13a" stroke-width="2"/><path d="M20 8l9 5v9c0 5-4 8-9 10-5-2-9-5-9-10v-9z" fill="#2e9e4f" stroke="#e8c13a"/></svg>';
+
+/* ================= ROUTER / LAYOUT ================= */
+function go(r){route=r;document.body.classList.remove('opensd');render()}
+function render(){
+  document.body.className=document.body.className.replace('noselect','').trim();
+  if(!me)return loginView();
+  if(me.role==='student'&&route==='exam'&&curAtt()&&curAtt().status==='running')return examView();
+  const adm=me.role==='admin';
+  const pages=adm?{dashboard:aDash,soal:aSoal,siswa:aSiswa,hasil:aHasil,set:aSet}:{dashboard:sDash,materi:sMateri,ujian:sUjian,selesai:sSelesai};
+  const f=pages[route]||pages.dashboard;
+  const r=f();
+  const menu=adm?[['dashboard','🏠','Dashboard'],['soal','❓','Bank Soal'],['siswa','👥','Data Siswa'],['hasil','📊','Hasil & Pelanggaran'],['set','⚙️','Pengaturan']]
+                :[['dashboard','🏠','Dashboard'],['materi','📚','Materi'],['ujian','📝','Ujian']];
+  const act=route==='selesai'?'ujian':route;
+  const nm=adm?'ADMINISTRATOR':me.name;
+  $('#app').innerHTML=`<div class="wrap">
+  <header class="top"><div class="logo"><b>CBT</b>SMEPRI</div><div class="tn"><button class="tg" onclick="toggleSide()">☰</button><div class="usr">${ICON.replace(/40/g,'26')}<span>${esc(nm)}</span></div></div></header>
+  <aside><div class="prof">${ICON}<div><div class="nm">${esc(nm)}</div><small><span class="dot"></span>Online</small></div></div>
+  <div class="mh2">Main Navigation</div>
+  ${menu.map(m=>`<a class="${act===m[0]?'act':''}" onclick="go('${m[0]}')"><span>${m[1]}</span>${m[2]}</a>`).join('')}
+  <a onclick="logout()"><span>🚪</span>Logout</a></aside>
+  <main><h1 class="pt">${r.title}</h1><div class="crumb">🏠 Home &nbsp;&gt;&nbsp; ${r.crumb}</div>${r.html}</main></div>`;
+  if(r.after)r.after();
+}
+function toggleSide(){if(innerWidth<=800)document.body.classList.toggle('opensd');else document.body.classList.toggle('collapsed')}
+function logout(){sessionStorage.removeItem(SES);sessionStorage.removeItem('inexam');me=null;route='dashboard';render()}
+
+/* ================= LOGIN ================= */
+let lrole='student';
+function loginView(){
+  $('#app').innerHTML=`<div class="lg"><div class="lgb"><div class="lt"><b>CBT</b>SMEPRI</div><div class="bx">
+  <div class="tabs"><button class="${lrole==='student'?'on':''}" onclick="lrole='student';loginView()">Siswa</button><button class="${lrole==='admin'?'on':''}" onclick="lrole='admin';loginView()">Admin</button></div>
+  <label class="f" style="margin-top:0">${lrole==='admin'?'Username':'NIS'}</label><input id="lu" autocomplete="off">
+  <label class="f">Password</label><input id="lp" type="password" onkeydown="if(event.key==='Enter')doLogin()">
+  <button class="btn" style="width:100%;margin-top:14px" onclick="doLogin()">Masuk</button>
+  ${DEMO?`<div class="hint">Demo — Siswa: 12345 / 12345 · Admin: admin / admin123</div>`:''}</div></div></div>`;
+}
+function doLogin(){
+  const u=$('#lu').value.trim(),p=$('#lp').value;
+  if(lrole==='admin'){
+    if(u===db.admin.user&&p===db.admin.pass){me={role:'admin'};route='dashboard'}else return toast('Username / password salah');
+  }else{
+    const s=db.students.find(x=>x.nis===u&&x.pass===p);
+    if(!s)return toast('NIS / password salah');
+    me={role:'student',id:s.id,name:s.name,kelas:s.kelas};route='dashboard';
+  }
+  sessionStorage.setItem(SES,JSON.stringify(me));render();
+}
+
+/* ================= SISWA PAGES ================= */
+function sDash(){
+  const a=curAtt();
+  return {title:'Dashboard',crumb:'Dashboard',html:`<div class="box"><div class="bh">Selamat datang, ${esc(me.name)}</div><div class="bb">Kelas ${esc(me.kelas)}<br>Ujian tersedia: <b>${esc(db.settings.exam)}</b> — status: ${statusBadge(a)}<br><br><button class="btn" onclick="go('ujian')">Ke halaman Ujian</button></div></div>`};
+}
+function sMateri(){return {title:'Materi',crumb:'Materi',html:'<div class="box"><div class="bh">Materi</div><div class="bb">Belum ada materi.</div></div>'}}
+function statusBadge(a){return !a?'<span class="bd x">Belum dikerjakan</span>':a.status==='running'?'<span class="bd o">Sedang berlangsung</span>':a.locked?'<span class="bd r">Dihentikan (pelanggaran)</span>':'<span class="bd g">Selesai</span>'}
+function sUjian(){
+  const s=db.settings,a=curAtt();
+  let act='';
+  if(!s.active)act='<span class="bd r">Ujian ditutup</span>';
+  else if(!a)act=`<div style="max-width:320px"><label class="f" style="margin-top:0">Token Ujian</label><input id="tok" autocomplete="off" style="text-transform:uppercase"><br><br><button class="btn g" onclick="startExam()">Mulai Ujian</button></div>`;
+  else if(a.status==='running')act='<button class="btn o" onclick="resumeExam()">Lanjutkan Ujian</button>';
+  else act='<button class="btn w" onclick="go(\'selesai\')">Lihat Status</button>';
+  return {title:'Daftar Ujian',crumb:'Ujian',html:`<div class="box"><div class="bh">${esc(s.exam)}</div><div class="bb">
+  <table><tr><td width="160">Durasi</td><td>${s.duration} menit</td></tr><tr><td>Jumlah soal</td><td>${db.questions.length}</td></tr><tr><td>Status</td><td>${statusBadge(a)}</td></tr></table>
+  <div style="background:#fff8e1;border:1px solid #f5d77a;border-radius:3px;padding:10px 14px;margin:14px 0;font-size:14px"><b>Peraturan ujian:</b><ul style="margin:6px 0 0;padding-left:20px">
+  <li>Ujian berjalan dalam mode layar penuh. Jangan keluar dari layar penuh.</li>
+  <li>Dilarang berpindah tab/aplikasi, membuka floating app, split screen, atau notifikasi panel.</li>
+  <li>Salin, tempel, klik kanan, dan tombol pintas dinonaktifkan.</li>
+  <li><b>Satu kali pelanggaran saja</b> langsung mengakhiri ujian dan menutup soal. Hanya admin/pengawas yang dapat membukanya kembali.</li>
+  <li>Memuat ulang halaman juga dihitung pelanggaran.</li></ul></div>${act}</div></div>`};
+}
+function sSelesai(){
+  const a=curAtt();
+  const note=a&&a.locked?`<div style="color:#dd4b39;font-size:16px;margin-top:10px">${esc(a.reason)}<br>Soal ditutup. Hubungi pengawas/admin untuk membuka kembali ujianmu.</div>`:'';
+  return {title:'Detail Soal Ujian',crumb:'Ujian &nbsp;&gt;&nbsp; <span>Selesai Ujian</span>',html:`<div class="box"><div class="bh">Selesai Ujian</div><div class="done">
+  <svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#1fc11b" stroke-width="6"><circle cx="35" cy="35" r="31"/><circle cx="25" cy="27" r="2" fill="#1fc11b"/><circle cx="45" cy="27" r="2" fill="#1fc11b"/><path d="M21 40q14 14 28 0"/></svg>
+  <div style="margin-top:14px">Selamat, kamu telah berhasil menyelesaikan ujian <b>${esc(db.settings.exam)}</b><br>Nilai kamu sudah keluar, tapi rahasia dulu ya. Dan jangan lupa selalu belajar dengan giat ya!</div>${note}</div></div>`};
+}
+
+/* ================= EXAM ================= */
+let G=[],lastV=0,lockOn=false,fsOK=false,finishing=false;
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+async function enterFS(){
+  const e=document.documentElement;
+  try{await (e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):e.webkitRequestFullscreen());fsOK=true;try{navigator.keyboard&&navigator.keyboard.lock&&navigator.keyboard.lock()}catch(x){}}
+  catch(err){fsOK=false}
+  return fsOK;
+}
+async function startExam(){
+  const s=db.settings;
+  if(!db.questions.length)return toast('Belum ada soal');
+  const tk=(($('#tok')||{}).value||'').trim().toUpperCase();
+  if(s.token&&tk!==s.token.toUpperCase())return toast('Token salah');
+  await enterFS();
+  const qs=db.questions.slice(),r=rng(hash(me.id+s.exam));
+  if(s.shuffle)shuf(qs,r);
+  const a={sid:me.id,start:Date.now(),end:Date.now()+s.duration*60000,order:qs.map(q=>q.id),opt:{},ans:{},flag:{},viols:[],status:'running'};
+  qs.forEach(q=>{const o=[0,1,2,3];if(s.shuffle)shuf(o,r);a.opt[q.id]=o});
+  db.attempts.push(a);save();
+  beginExam();
+}
+async function resumeExam(){await enterFS();beginExam()}
+function beginExam(){
+  finishing=false;lockOn=false;lastV=Date.now();ei=0;route='exam';
+  sessionStorage.setItem('inexam','1');
+  startGuard();render();
+  if(!fsOK)toast('Layar penuh tidak didukung browser ini; pengawasan lain tetap aktif');
+}
+function examView(){
+  const a=curAtt(),s=db.settings;
+  const qs=a.order.map(id=>db.questions.find(q=>q.id===id)).filter(Boolean);
+  if(ei>=qs.length)ei=qs.length-1;
+  const q=qs[ei],oo=a.opt[q.id]||[0,1,2,3];
+  const wm=Array(80).fill(`${esc(me.name)} · ${esc(stu(me.id).nis)}`).map(t=>`<span>${t}</span>`).join('');
+  document.body.classList.add('noselect');
+  $('#app').innerHTML=`<div class="exam"><div class="exh"><b>${esc(s.exam)}</b><div class="exr"><span>🔒 Mode ujian aman</span><span class="timer" id="tm">--:--</span></div></div>
+  <div class="exb"><div><div class="box"><div class="bb"><div class="qno">Soal ${ei+1} dari ${qs.length}</div><div class="qtext">${esc(q.text)}</div>
+  ${oo.map((oi,k)=>`<div class="opt ${a.ans[q.id]===oi?'sel':''}" onclick="pick('${q.id}',${oi})"><span class="lt">${'ABCD'[k]}</span><span>${esc(q.opts[oi])}</span></div>`).join('')}
+  <div class="nav"><button class="btn w" ${ei===0?'disabled':''} onclick="ei--;render()">« Sebelumnya</button>
+  <button class="btn o" onclick="flagQ('${q.id}')">${a.flag[q.id]?'Batal Ragu':'Ragu-ragu'}</button>
+  ${ei<qs.length-1?'<button class="btn" onclick="ei++;render()">Selanjutnya »</button>':'<button class="btn g" onclick="confirmFinish()">Selesai Ujian</button>'}</div></div></div></div>
+  <div class="box"><div class="bh" style="font-size:16px">Navigasi Soal</div><div class="bb"><div class="qg">${qs.map((x,i)=>`<button class="${i===ei?'cu ':''}${a.flag[x.id]?'fl':a.ans[x.id]!==undefined?'a':''}" onclick="ei=${i};render()">${i+1}</button>`).join('')}</div>
+  <div class="lgd"><span style="color:#00a65a">■</span> Dijawab &nbsp;<span style="color:#f39c12">■</span> Ragu-ragu &nbsp;□ Belum<br>Dijawab: ${Object.keys(a.ans).length}/${qs.length}</div>
+  <button class="btn g" style="width:100%;margin-top:12px" onclick="confirmFinish()">Selesai Ujian</button></div></div></div></div><div class="wm">${wm}</div>`;
+  clearInterval(tick);tick=setInterval(updTimer,1000);updTimer();
+}
+function updTimer(){
+  const a=curAtt();if(!a||a.status!=='running'){clearInterval(tick);return}
+  const r=a.end-Date.now();
+  if(r<=0){finish('Waktu ujian habis');return}
+  const el=$('#tm');if(el){const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');el.style.background=r<60000?'#dd4b39':''}
+}
+function pick(qid,oi){const a=curAtt();a.ans[qid]=oi;save();render()}
+function flagQ(qid){const a=curAtt();a.flag[qid]=!a.flag[qid];save();render()}
+function confirmFinish(){
+  const a=curAtt(),un=a.order.length-Object.keys(a.ans).length;
+  ask(un?`Masih ada <b>${un}</b> soal belum dijawab. Yakin ingin menyelesaikan ujian?`:'Yakin ingin menyelesaikan ujian? Jawaban tidak bisa diubah lagi.',()=>finish('Selesai'),'Ya, selesaikan');
+}
+function finish(reason,locked){
+  const a=curAtt();if(!a||a.status!=='running'||finishing)return;
+  finishing=true;
+  let ok=0;a.order.forEach(id=>{const q=db.questions.find(x=>x.id===id);if(q&&a.ans[id]===q.ans)ok++});
+  a.score=a.order.length?Math.round(ok/a.order.length*100):0;a.correct=ok;
+  a.status='done';a.finishedAt=Date.now();a.reason=reason;
+  if(locked){a.locked=true;a.remaining=Math.max(30000,a.end-Date.now())}
+  save();
+  stopGuard();clearInterval(tick);sessionStorage.removeItem('inexam');
+  const l=$('#lock');if(l)l.remove();lockOn=false;
+  try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}
+  route='selesai';render();
+}
+
+/* ---------- Anti-cheat ---------- */
+function startGuard(){
+  stopGuard();
+  const on=(t,f,tg=window,o)=>{tg.addEventListener(t,f,o);G.push([tg,t,f,o])};
+  const base={w:innerWidth,h:innerHeight};
+  on('visibilitychange',()=>{if(document.hidden)viol('Berpindah tab / aplikasi')},document);
+  on('blur',()=>viol('Fokus jendela hilang (floating app / split screen / aplikasi lain)'));
+  on('pagehide',()=>viol('Halaman disembunyikan'));
+  on('fullscreenchange',()=>{if(fsOK&&!fsEl())viol('Keluar dari layar penuh')},document);
+  on('webkitfullscreenchange',()=>{if(fsOK&&!fsEl())viol('Keluar dari layar penuh')},document);
+  on('resize',()=>{
+    if(lockOn)return;
+    const small=fsOK?(innerHeight<screen.height*.85||innerWidth<screen.width*.85):(Math.abs(innerWidth-base.w)>base.w*.25&&Math.abs(innerHeight-base.h)>base.h*.25);
+    if(small&&!(screen.width===innerHeight&&screen.height===innerWidth))viol('Ukuran jendela berubah (split screen / floating window)');
+  });
+  on('beforeunload',e=>{e.preventDefault();e.returnValue=''});
+  ['contextmenu','copy','cut','paste','dragstart','selectstart'].forEach(t=>on(t,e=>e.preventDefault(),document));
+  on('keydown',e=>{
+    const k=e.key,c=e.ctrlKey||e.metaKey;
+    if(k==='F12'||(c&&e.shiftKey&&/^[ijcIJC]$/.test(k))||(c&&/^[uU]$/.test(k))){e.preventDefault();viol('Mencoba membuka developer tools / view source');return}
+    if(k==='PrintScreen'){try{navigator.clipboard.writeText(' ')}catch(x){}viol('Mencoba screenshot');return}
+    if(k==='Meta'||k==='OS'){viol('Menekan tombol Windows/Command');return}
+    if(c||e.altKey||k==='Tab'||/^F\d+$/.test(k))e.preventDefault();
+  },document,true);
+  on('keyup',e=>{if(e.key==='PrintScreen'){try{navigator.clipboard.writeText(' ')}catch(x){}}},document);
+  const dt=setInterval(()=>{if(!fsEl()&&(outerWidth-innerWidth>220||outerHeight-innerHeight>220))viol('Terdeteksi developer tools terbuka')},1500);
+  G.push([{removeEventListener(){clearInterval(dt)}},'','']);
+}
+function stopGuard(){G.forEach(([tg,t,f,o])=>tg.removeEventListener(t,f,o));G=[];try{navigator.keyboard&&navigator.keyboard.unlock&&navigator.keyboard.unlock()}catch(e){}}
+function viol(type){
+  const a=curAtt();
+  if(!a||a.status!=='running'||finishing||lockOn||Date.now()-lastV<1200)return;
+  lastV=Date.now();a.viols.push({t:lastV,type});save();
+  finish('Ujian dihentikan otomatis karena pelanggaran: '+type,true);
+}
+function showLock(type,n,max){
+  lockOn=true;
+  const d=document.createElement('div');d.id='lock';
+  d.innerHTML=`<div class="lb"><h2>⚠ Pelanggaran Terdeteksi</h2><p>${esc(type)}</p><p>Pelanggaran ke-<b>${n}</b> dari batas <b>${max}</b>.<br>Jika mencapai batas, ujian akan berhenti otomatis dan langsung dinilai.</p><button class="btn g" style="font-size:17px;padding:10px 22px">Kembali ke Ujian</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector('button').onclick=async()=>{await enterFS();d.remove();lockOn=false;lastV=Date.now()};
+}
+
+/* ================= ADMIN PAGES ================= */
+function aDash(){
+  const run=db.attempts.filter(a=>a.status==='running').length,done=db.attempts.filter(a=>a.status==='done').length;
+  const vi=db.attempts.reduce((n,a)=>n+a.viols.length,0);
+  return {title:'Dashboard Admin',crumb:'Dashboard',html:`<div class="grid4">
+  <div class="sb c1"><h2>${db.students.length}</h2><p>Siswa</p></div><div class="sb c2"><h2>${db.questions.length}</h2><p>Soal</p></div>
+  <div class="sb c3"><h2>${run}</h2><p>Sedang ujian</p></div><div class="sb c2" style="background:#605ca8"><h2>${done}</h2><p>Selesai</p></div>
+  <div class="sb c4"><h2>${vi}</h2><p>Total pelanggaran</p></div></div>
+  <div class="box"><div class="bh">Ujian aktif: ${esc(db.settings.exam)}</div><div class="bb">Durasi ${db.settings.duration} menit · Token <b>${esc(db.settings.token||'-')}</b> · Pelanggaran: ujian langsung dikunci · Status: ${db.settings.active?'<span class="bd g">Dibuka</span>':'<span class="bd r">Ditutup</span>'}</div></div>`};
+}
+/* --- soal --- */
+function aSoal(){
+  return {title:'Bank Soal',crumb:'Bank Soal',html:`<div class="box"><div class="bh">Daftar Soal (${db.questions.length})<button class="btn g" onclick="editQ()">+ Tambah Soal</button></div><div class="bb"><table><tr><th>#</th><th>Soal</th><th>Kunci</th><th></th></tr>
+  ${db.questions.map((q,i)=>`<tr><td>${i+1}</td><td>${esc(q.text)}<br><small style="color:#777">${q.opts.map((o,k)=>'ABCD'[k]+'. '+esc(o)).join(' &nbsp; ')}</small></td><td><b>${'ABCD'[q.ans]}</b></td><td style="white-space:nowrap"><button class="btn s o" onclick="editQ('${q.id}')">Edit</button> <button class="btn s r" onclick="delQ('${q.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="4">Belum ada soal</td></tr>'}</table></div></div>`};
+}
+function editQ(id){
+  const q=id?db.questions.find(x=>x.id===id):{text:'',opts:['','','',''],ans:0};
+  const m=modal(id?'Edit Soal':'Tambah Soal',`<label class="f">Pertanyaan</label><textarea id="qt" rows="3">${esc(q.text)}</textarea>
+  ${[0,1,2,3].map(i=>`<label class="f">Pilihan ${'ABCD'[i]}</label><input id="qo${i}" value="${esc(q.opts[i])}">`).join('')}
+  <label class="f">Kunci jawaban</label><select id="qa">${[0,1,2,3].map(i=>`<option value="${i}" ${q.ans===i?'selected':''}>${'ABCD'[i]}</option>`).join('')}</select>`,'<button class="btn g">Simpan</button>');
+  m.querySelector('.mf button').onclick=()=>{
+    const text=$('#qt',m).value.trim(),opts=[0,1,2,3].map(i=>$('#qo'+i,m).value.trim());
+    if(!text||opts.some(o=>!o))return toast('Pertanyaan dan 4 pilihan wajib diisi');
+    const obj={id:id||uid(),text,opts,ans:+$('#qa',m).value};
+    if(id)db.questions[db.questions.findIndex(x=>x.id===id)]=obj;else db.questions.push(obj);
+    save();m.remove();render();
+  };
+}
+function delQ(id){ask('Hapus soal ini?',()=>{db.questions=db.questions.filter(q=>q.id!==id);save();render()},'Hapus')}
+/* --- siswa --- */
+function aSiswa(){
+  return {title:'Data Siswa',crumb:'Data Siswa',html:`<div class="box"><div class="bh">Daftar Siswa (${db.students.length})<button class="btn g" onclick="editS()">+ Tambah Siswa</button></div><div class="bb"><table><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Password</th><th></th></tr>
+  ${db.students.map(s=>`<tr><td>${esc(s.nis)}</td><td>${esc(s.name)}</td><td>${esc(s.kelas)}</td><td>${esc(s.pass)}</td><td style="white-space:nowrap"><button class="btn s o" onclick="editS('${s.id}')">Edit</button> <button class="btn s r" onclick="delS('${s.id}')">Hapus</button></td></tr>`).join('')}</table></div></div>`};
+}
+function editS(id){
+  const s=id?stu(id):{nis:'',name:'',kelas:'',pass:''};
+  const m=modal(id?'Edit Siswa':'Tambah Siswa',`<label class="f">NIS</label><input id="sn" value="${esc(s.nis)}"><label class="f">Nama</label><input id="sm" value="${esc(s.name)}"><label class="f">Kelas</label><input id="sk" value="${esc(s.kelas)}"><label class="f">Password</label><input id="sp" value="${esc(s.pass)}">`,'<button class="btn g">Simpan</button>');
+  m.querySelector('.mf button').onclick=()=>{
+    const o={id:id||uid(),nis:$('#sn',m).value.trim(),name:$('#sm',m).value.trim().toUpperCase(),kelas:$('#sk',m).value.trim(),pass:$('#sp',m).value};
+    if(!o.nis||!o.name||!o.pass)return toast('NIS, nama, password wajib');
+    if(db.students.some(x=>x.nis===o.nis&&x.id!==o.id))return toast('NIS sudah dipakai');
+    if(id)db.students[db.students.findIndex(x=>x.id===id)]=o;else db.students.push(o);
+    save();m.remove();render();
+  };
+}
+function delS(id){ask('Hapus siswa ini beserta hasil ujiannya?',()=>{db.students=db.students.filter(s=>s.id!==id);db.attempts=db.attempts.filter(a=>a.sid!==id);save();render()},'Hapus')}
+/* --- hasil --- */
+function aHasil(){
+  const rows=db.students.map(s=>{const a=getAtt(s.id);return `<tr><td>${esc(s.nis)}</td><td>${esc(s.name)}</td><td>${esc(s.kelas)}</td><td>${statusBadge(a)}</td><td>${a&&a.status==='done'?'<b>'+a.score+'</b>':'-'}</td><td>${a?`<span class="bd ${a.viols.length?'r':'g'}">${a.viols.length}</span>`:'-'}</td><td style="white-space:nowrap">${a&&a.locked?`<button class="btn s g" onclick="reopenA('${s.id}')">Buka Kembali</button> `:''}${a?`<button class="btn s" onclick="detailA('${s.id}')">Detail</button> <button class="btn s r" onclick="resetA('${s.id}')">Reset</button>`:''}</td></tr>`}).join('');
+  return {title:'Hasil & Pelanggaran',crumb:'Hasil Ujian',html:`<div class="box"><div class="bh">Hasil ${esc(db.settings.exam)}<button class="btn g" onclick="exportCSV()">Unduh CSV</button></div><div class="bb"><table><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Status</th><th>Nilai</th><th>Pelanggaran</th><th></th></tr>${rows}</table></div></div>`};
+}
+function detailA(sid){
+  const a=getAtt(sid),s=stu(sid);
+  modal('Detail — '+esc(s.name),`<p>Mulai: ${fmtT(a.start)}<br>Selesai: ${fmtT(a.finishedAt)}<br>Benar: ${a.correct??'-'} / ${a.order.length} · Nilai: ${a.score??'-'}<br>Keterangan: ${esc(a.reason||'Sedang berlangsung')}</p><b>Log pelanggaran</b>${(a.history||[]).concat(a.viols).length?'<table>'+(a.history||[]).concat(a.viols).map((v,i)=>`<tr><td>${i+1}</td><td>${fmtT(v.t)}</td><td>${esc(v.type)}</td></tr>`).join('')+'</table>':'<p>Tidak ada.</p>'}`);
+}
+function reopenA(sid){
+  ask('Buka kembali ujian siswa ini? Jawaban sebelumnya dipertahankan dan sisa waktu dilanjutkan.',()=>{
+    const a=getAtt(sid);a.history=(a.history||[]).concat(a.viols);a.viols=[];a.status='running';a.locked=false;
+    a.end=Date.now()+(a.remaining||60000);delete a.score;delete a.correct;delete a.finishedAt;a.reason='';
+    save();render();toast('Ujian dibuka kembali');
+  },'Buka kembali');
+}
+function resetA(sid){ask('Reset ujian siswa ini? Jawaban dan log dihapus, siswa bisa mengulang.',()=>{db.attempts=db.attempts.filter(a=>a.sid!==sid);save();render()},'Reset')}
+function exportCSV(){
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const lines=[['NIS','Nama','Kelas','Status','Nilai','Pelanggaran','Keterangan'].map(q).join(',')];
+  db.students.forEach(s=>{const a=getAtt(s.id);lines.push([s.nis,s.name,s.kelas,a?a.status:'belum',a&&a.status==='done'?a.score:'',a?a.viols.length:'',a?a.reason||'':''].map(q).join(','))});
+  const b=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='hasil-ujian.csv';l.click();
+}
+/* --- pengaturan --- */
+function aSet(){
+  const s=db.settings;
+  return {title:'Pengaturan',crumb:'Pengaturan',html:`<div class="box"><div class="bh">Pengaturan Ujian</div><div class="bb" style="max-width:520px">
+  <label class="f" style="margin-top:0">Nama sekolah</label><input id="p1" value="${esc(s.school)}">
+  <label class="f">Nama ujian</label><input id="p2" value="${esc(s.exam)}">
+  <label class="f">Durasi (menit)</label><input id="p3" type="number" min="1" value="${s.duration}">
+  <label class="f">Token ujian (kosongkan jika tidak perlu)</label><input id="p5" value="${esc(s.token)}">
+  <label class="f">Acak soal & pilihan</label><select id="p6"><option value="1" ${s.shuffle?'selected':''}>Ya</option><option value="0" ${!s.shuffle?'selected':''}>Tidak</option></select>
+  <label class="f">Status ujian</label><select id="p7"><option value="1" ${s.active?'selected':''}>Dibuka</option><option value="0" ${!s.active?'selected':''}>Ditutup</option></select>
+  <br><button class="btn g" onclick="saveSet()">Simpan</button></div></div>
+  <div class="box"><div class="bh">Akun Admin</div><div class="bb" style="max-width:520px"><label class="f" style="margin-top:0">Username</label><input id="a1" value="${esc(db.admin.user)}"><label class="f">Password baru</label><input id="a2" type="password" placeholder="kosongkan jika tidak diganti"><br><button class="btn" onclick="saveAdm()">Simpan akun</button></div></div>
+  <div class="box"><div class="bh">Zona Bahaya</div><div class="bb"><button class="btn r" onclick="resetAll()">Reset semua data ke contoh awal</button></div></div>`};
+}
+function saveSet(){
+  Object.assign(db.settings,{school:$('#p1').value,exam:$('#p2').value||'Ujian',duration:Math.max(1,+$('#p3').value||15),token:$('#p5').value.trim(),shuffle:$('#p6').value==='1',active:$('#p7').value==='1'});
+  save();toast('Pengaturan disimpan');
+}
+function saveAdm(){const u=$('#a1').value.trim(),p=$('#a2').value;if(!u)return toast('Username wajib');db.admin.user=u;if(p)db.admin.pass=p;save();toast('Akun disimpan')}
+function resetAll(){ask('Semua soal, siswa, dan hasil akan dikembalikan ke data contoh. Lanjutkan?',()=>{db=seed();save();render();toast('Data direset')},'Reset')}
+
+/* ================= BOOT ================= */
+(function boot(){
+  if(me&&me.role==='student'&&sessionStorage.getItem('inexam')){
+    const a=curAtt();
+    if(a&&a.status==='running'){
+      a.viols.push({t:Date.now(),type:'Memuat ulang / menutup halaman saat ujian'});save();
+      finishing=false;finish('Ujian dihentikan otomatis karena pelanggaran: Memuat ulang / menutup halaman',true);return;
+    }
+    sessionStorage.removeItem('inexam');
+  }
+  if(me&&me.role==='student'){const a=curAtt();if(a&&a.status==='running'&&a.end<=Date.now()){finish('Waktu ujian habis');return}}
+  render();
+})();
+</script>
+</body>
+</html>
